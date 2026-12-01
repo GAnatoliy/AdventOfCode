@@ -7,6 +7,8 @@ module Core =
     
     let readInputLines (root: string) (day: int) = day |> getInputName root |> readInput |> List.ofSeq
 
+
+module List = 
     /// Gets all combinations (without repetition) of specified length from a list.
     /// Code is taken here https://itecnote.com/tecnote/combinations-and-permutations-in-f/
     let rec combinations acc size set = seq {
@@ -37,3 +39,26 @@ module Core =
         | head::tail ->
             yield! loop (head::groupSoFar) tail }
       loop [] list |> List.ofSeq
+
+module Array2D = 
+    // Taken here https://stackoverflow.com/a/49891028
+    let tryFind v (arr: _ array2d) = 
+        let rec go i j =
+            let l1, l2 = arr |> Array2D.length1, arr |> Array2D.length2
+            if   i >= l1 then None
+            elif j >= l2 then go (i + 1) 0
+            elif arr[i, j] = v then Some (i, j)
+            else go i (j + 1)
+        go 0 0
+
+   
+    let isWithinArray (arr: _ array2d) i j = 
+        let l1, l2 = arr |> Array2D.length1, arr |> Array2D.length2
+        0 <= i && i < l1 && 0 <= j && j < l2
+
+    let isOutOfArray (arr: _ array2d) i j = isWithinArray arr i j |> not
+
+    let isWithinArrayTuple (arr: _ array2d) cell = cell ||> isWithinArray arr
+        
+    let isOutOfArrayTuple (arr: _ array2d) cell = cell ||> isOutOfArray arr
+    

@@ -66,12 +66,24 @@ let main() =
     let input = 20 |> Utils.Core.readInputLines (Path.GetDirectoryName(Util.CurrentQueryPath)) 
     
     let modules = input |> parse 
-    // let modules = sendPulse modules [("", "broadcaster", Low)]
     let modules = [1..1000] |> List.fold (fun ms _ -> sendPulse ms [("", "broadcaster", Low)]) modules 
     let lowSum, highSum = 
         modules |> Map.values |> Seq.map (fun {Counter = (l, h)} -> (l, h)) 
         |> Seq.fold (fun (ls, hs) (l, h) -> (ls + l), (hs + h)) (0, 0) 
     
     lowSum * highSum |> Dump |> ignore
-    
+    modules["rx"].Counter |> Dump
+    let mutable modules = input |> parse 
+    let mutable i = 0L
+    while modules["rx" |> Name].Counter |> fst = 0 do 
+        modules <- sendPulse modules [("", "broadcaster", Low)]
+        let (Conjunction inputs) = modules["lg"].Type
+        if inputs |> Map.exists (fun _ i -> i = High) then 
+            "Boo" |> Dump |> ignore
+        //if i % 1000L = 0 then 
+        //    modules["lg"].Type |> Dump |> ignore
+            
+        i <- i + 1L
+    i |> Dump 
+        
 main()
