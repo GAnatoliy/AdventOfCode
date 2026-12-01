@@ -9,6 +9,10 @@ public static class Core
 	}
 }
 
+public static class PipeExt
+{
+	public static TOut Then<TIn, TOut>(this TIn x, Func<TIn, TOut> f) => f(x);
+}
 
 void MainV1()
 {
@@ -24,7 +28,7 @@ void MainV1()
 	Multiply(Order(inventory, true)).Dump();
 }
 
-void Main() {
+void MainV2() {
 	var inputLines = Core.ReadInputLines(Path.GetDirectoryName(Util.CurrentQueryPath)!, 1);
 	var ordered = inputLines
 					.Select(int.Parse)
@@ -34,5 +38,19 @@ void Main() {
 	ordered.Take(3).Aggregate((acc, v) => acc * v).Dump();
 	ordered.TakeLast(3).Aggregate((acc, v) => acc * v).Dump();
 	
+}
+
+void Main()
+{
+	Core.ReadInputLines(Path.GetDirectoryName(Util.CurrentQueryPath)!, 1)
+		.Select(int.Parse)
+		.CountBy(_ => _)
+		.OrderByDescending(kv => kv.Value)
+		.Select(kv => kv.Key)
+		.Then(il => new {
+			First = il.Take(3).Aggregate((acc, v) => acc * v),
+			Last = il.TakeLast(3).Aggregate((acc, v) => acc * v)
+		})
+		.Dump();
 }
 
