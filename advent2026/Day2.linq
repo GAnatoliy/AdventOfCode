@@ -13,23 +13,16 @@ public IEnumerable<char> Waypoints() {
 
 public string Rearrange(string program) {
 	const string ORDER = "rvbgyo";
-	return string.Concat(program.ToArray().Order(Comparer<char>.Create((a, b) => ORDER.IndexOf(a).CompareTo(ORDER.IndexOf(b))))); 
+	return string.Concat(program.OrderBy(c => ORDER.IndexOf(c))); 
 }
 
-public int Run(string program) {
+public int Run(string program)
+{
+	using var waypoints = Waypoints().Skip(1).GetEnumerator();
 	var index = 0;
-	var waypoints = Waypoints().GetEnumerator();
-	waypoints.MoveNext();
-	foreach (var next in program.ToArray())
-	{
-		while (waypoints.MoveNext())
-		{
-			var w = waypoints.Current;
-			index++;
-			if (w == next) break;
-		}
-	}
-
+	
+	foreach (var next in program) do index++; while (waypoints.MoveNext() && waypoints.Current != next);
+	
 	return index;
 }
 
