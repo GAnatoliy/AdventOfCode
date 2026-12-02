@@ -18,7 +18,7 @@ public string Rearrange(string program) {
 
 public int Run(string program)
 {
-	if (string.Concat(program.Except(WAYPOINT_PART)) is { Length: > 0 } invalid) throw new ArgumentException($"Unknown waypoints: '{invalid}'", nameof(program));
+	if (string.Concat(program.Except(WAYPOINT_PART)) is not "" and var invalid) throw new ArgumentException($"Unknown waypoints: '{invalid}'", nameof(program));
 		
 	using var waypoints = Waypoints().Skip(1).GetEnumerator();
 	var index = 0;
