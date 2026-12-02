@@ -1,13 +1,7 @@
 <Query Kind="Program" />
 
+#load "Core.linq"
 
-public static class Core 
-{ 
-	public static IReadOnlyList<string> ReadInputLines(string root, int day) {
-		var path = $"{root}\\input\\{day}.txt";
-		return System.IO.File.ReadLines(path).ToList();
-	}
-}
 
 public static class PipeExt
 {
@@ -16,7 +10,7 @@ public static class PipeExt
 
 void MainV1()
 {
-	var inputLines = Core.ReadInputLines(Path.GetDirectoryName(Util.CurrentQueryPath)!, 1);
+	var inputLines = Core.ReadInputLines(1);
 	var inventory = new Dictionary<string, int>();
 	
 	inputLines.ToList().ForEach(l => inventory[l] = inventory.ContainsKey(l) ? ++inventory[l]: 1);
